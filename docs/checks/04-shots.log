@@ -1,0 +1,12 @@
+$ node scripts/screenshot.mjs
+
+SHOT overview dim=staff stages=5 lost=6
+SHOT ac1-by-staff dim=staff lead=120 conv=→ 62.5% stages=5
+SHOT ac1-by-demand-type dim=demand lead=96 conv=→ 56.3% stages=5
+SHOT ac1-by-source dim=source lead=143 conv=→ 61.5% stages=5
+SHOT ac2-sla-over overdue=qualified|proposal normal=lead|negotiation|won allRed=true allTagged=true
+SHOT ac3-board-arrival clicks=lead:lead,qualified:qualified,proposal:proposal,negotiation:negotiation,won:won
+WROTE docs/screenshots（6 张 PNG）
+
+
+EXIT=0

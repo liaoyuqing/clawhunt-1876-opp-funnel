@@ -1,0 +1,22 @@
+# AC3 点击漏斗段跳转的 URL 带正确的阶段参数
+# 生成方式：npm run shots → node scripts/evidence-logs.mjs
+# 数据来源：shots/dom-evidence.json（Playwright 在截图同一时刻从真实 DOM 读取）
+# 视口：1440x1080，deviceScaleFactor=2
+
+entry_route             = undefined
+board_search_sample     = ?stage=proposal&dimension=staff
+screenshot              = docs/screenshots/ac3-board-arrival.png
+生成方式：Playwright 逐段点击真实按钮，读 window.location 的 pathname 与 searchParams
+
+[逐段实测]
+  click_stage=lead         path=/opps/board stage_param=lead dimension_param=staff board_rendered=true
+  click_stage=qualified    path=/opps/board stage_param=qualified dimension_param=staff board_rendered=true
+  click_stage=proposal     path=/opps/board stage_param=proposal dimension_param=staff board_rendered=true
+  click_stage=negotiation  path=/opps/board stage_param=negotiation dimension_param=staff board_rendered=true
+  click_stage=won          path=/opps/board stage_param=won dimension_param=staff board_rendered=true
+
+all_stage_params_match  = true
+all_paths_are_board     = true
+console_errors          = 0
+
+unit_tests              = tests/funnel.spec.ts 的 buildBoardUrl 5 条 + tests/panel.spec.tsx 的逐段点击断言

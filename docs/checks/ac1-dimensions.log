@@ -1,0 +1,44 @@
+# AC1 三种拆分维度各有截图（切换后漏斗与图表按维度重算）
+# 生成方式：npm run shots → node scripts/evidence-logs.mjs
+# 数据来源：shots/dom-evidence.json（Playwright 在截图同一时刻从真实 DOM 读取）
+# 视口：1440x1080，deviceScaleFactor=2
+
+第一段（线索）数量：120 / 96 / 143
+第一段→第二段转化率：62.5 / 56.3 / 61.5
+三条数字互不相同：true
+
+[1] dimension=staff
+    file                    = docs/screenshots/ac1-by-staff.png
+    route                   = /workbench/dashboard/opp-funnel?dimension=staff
+    panel_title             = 商机漏斗
+    dataset_label           = 员工
+    first_stage_count       = 120
+    first_conversion        = → 62.5%
+    stage_count             = 5
+    lost_reason_count       = 6
+    console_errors          = 0
+    screenshot_bytes        = 303120
+[2] dimension=demand
+    file                    = docs/screenshots/ac1-by-demand-type.png
+    route                   = /workbench/dashboard/opp-funnel?dimension=demand
+    panel_title             = 商机漏斗
+    dataset_label           = 需求类型
+    first_stage_count       = 96
+    first_conversion        = → 56.3%
+    stage_count             = 5
+    lost_reason_count       = 5
+    console_errors          = 0
+    screenshot_bytes        = 303288
+[3] dimension=source
+    file                    = docs/screenshots/ac1-by-source.png
+    route                   = /workbench/dashboard/opp-funnel?dimension=source
+    panel_title             = 商机漏斗
+    dataset_label           = 来源
+    first_stage_count       = 143
+    first_conversion        = → 61.5%
+    stage_count             = 5
+    lost_reason_count       = 6
+    console_errors          = 0
+    screenshot_bytes        = 304557
+
+unit_tests              = tests/mock-data.spec.ts 17 用例 + tests/panel.spec.tsx 23 用例中的维度切换断言

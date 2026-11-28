@@ -1,0 +1,71 @@
+$ node scripts/verify-shots.mjs
+
+OK   overview 是 PNG（魔数 89504e470d0a1a0a），字节数 303120
+OK   overview 字节数 > 20000（实际 303120）
+OK   overview 控制台错误数 = 0（实际 0）
+OK   ac1-by-staff 是 PNG（魔数 89504e470d0a1a0a），字节数 303120
+OK   ac1-by-staff 字节数 > 20000（实际 303120）
+OK   ac1-by-staff 控制台错误数 = 0（实际 0）
+OK   ac1-by-demand-type 是 PNG（魔数 89504e470d0a1a0a），字节数 303288
+OK   ac1-by-demand-type 字节数 > 20000（实际 303288）
+OK   ac1-by-demand-type 控制台错误数 = 0（实际 0）
+OK   ac1-by-source 是 PNG（魔数 89504e470d0a1a0a），字节数 304557
+OK   ac1-by-source 字节数 > 20000（实际 304557）
+OK   ac1-by-source 控制台错误数 = 0（实际 0）
+OK   ac2-sla-over 是 PNG（魔数 89504e470d0a1a0a），字节数 58444
+OK   ac2-sla-over 字节数 > 20000（实际 58444）
+OK   ac2-sla-over 控制台错误数 = 0（实际 0）
+OK   ac3-board-arrival 是 PNG（魔数 89504e470d0a1a0a），字节数 46169
+OK   ac3-board-arrival 字节数 > 20000（实际 46169）
+OK   ac3-board-arrival 控制台错误数 = 0（实际 0）
+OK   AC1：三个维度各有一条记录（实际 3）
+OK   AC1：三张截图的第一段数量互不相同（120 / 96 / 143）
+OK   AC1：三张截图的第一段转化率互不相同（62.5 / 56.3 / 61.5）
+OK   AC1：三张截图的维度标题互不相同（员工 / 需求类型 / 来源）
+OK   AC1：每张截图的面板维度与文件名一致（staff=staff demand=demand source=source）
+OK   AC1：三个维度下漏斗都是 5 段（5 / 5 / 5）
+OK   AC1：三张截图页面标题都是「商机漏斗」
+OK   AC1：三个维度的控制台错误数都为 0
+OK   AC2：至少一个阶段超 SLA（qualified,proposal）
+OK   AC2：至少一个阶段未超 SLA（反向对照：lead,negotiation,won）
+OK   AC2：所有超时阶段底色为 rgb(213, 73, 65)（qualified=rgb(213, 73, 65) proposal=rgb(213, 73, 65)）
+OK   AC2：所有超时阶段标签写「超出时限」（qualified=超出时限 proposal=超出时限）
+OK   AC2：所有未超时阶段底色仍为品牌蓝 rgb(0, 82, 217)（lead=rgb(0, 82, 217) negotiation=rgb(0, 82, 217) won=rgb(0, 82, 217)）
+OK   AC2：所有未超时阶段都不带「超出时限」标签
+OK   AC2：方案沟通 61.2h 对 SLA 48h 判为超时（实际 {"stage":"proposal","overdue":"true","actualHours":"61.2","slaHours":"48","color":"rgb(213, 73, 65)","labelText":"61.2hSLA 48h超出时限","overdueTagText":"超出时限","hasOverdueTag":true}）
+OK   AC3：五段都点过（实际 5）
+OK   AC3：第 1 次点的阶段是 lead
+OK   AC3：lead 落点路径为 /opps/board（实际 /opps/board）
+OK   AC3：lead 的 stage 参数值正确（实际 lead）
+OK   AC3：lead 带上当前维度 staff（实际 staff）
+OK   AC3：lead 跳转后看板落点已渲染
+OK   AC3：第 2 次点的阶段是 qualified
+OK   AC3：qualified 落点路径为 /opps/board（实际 /opps/board）
+OK   AC3：qualified 的 stage 参数值正确（实际 qualified）
+OK   AC3：qualified 带上当前维度 staff（实际 staff）
+OK   AC3：qualified 跳转后看板落点已渲染
+OK   AC3：第 3 次点的阶段是 proposal
+OK   AC3：proposal 落点路径为 /opps/board（实际 /opps/board）
+OK   AC3：proposal 的 stage 参数值正确（实际 proposal）
+OK   AC3：proposal 带上当前维度 staff（实际 staff）
+OK   AC3：proposal 跳转后看板落点已渲染
+OK   AC3：第 4 次点的阶段是 negotiation
+OK   AC3：negotiation 落点路径为 /opps/board（实际 /opps/board）
+OK   AC3：negotiation 的 stage 参数值正确（实际 negotiation）
+OK   AC3：negotiation 带上当前维度 staff（实际 staff）
+OK   AC3：negotiation 跳转后看板落点已渲染
+OK   AC3：第 5 次点的阶段是 won
+OK   AC3：won 落点路径为 /opps/board（实际 /opps/board）
+OK   AC3：won 的 stage 参数值正确（实际 won）
+OK   AC3：won 带上当前维度 staff（实际 staff）
+OK   AC3：won 跳转后看板落点已渲染
+OK   北极星有效连接数为 2,847（实际 2,847）
+OK   迷你趋势 12 个点（实际 12）
+OK   环比文案含 12.4%（实际 较上 12 周 ↑ +12.4%）
+OK   未成交原因至少 5 类（实际 6）
+OK   未成交原因按数量降序（38,27,19,12,7,4）
+SHOTS=6 FAILED=0
+VERIFY_SHOTS=PASS
+
+
+EXIT=0

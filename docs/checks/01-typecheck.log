@@ -1,0 +1,6 @@
+$ npx tsc --noEmit
+
+
+
+
+EXIT=0  DURATION=3.0s

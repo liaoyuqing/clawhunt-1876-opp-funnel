@@ -1,0 +1,377 @@
+:root {
+  --opp-brand: #0052d9;
+  --opp-danger: #d54941;
+  --opp-text: #1f2733;
+  --opp-text-weak: #6b7684;
+  --opp-border: #e3e6eb;
+  --opp-bg: #f3f5f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--opp-bg);
+  color: var(--opp-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+.opp-panel {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.opp-panel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.opp-panel-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.opp-panel-subtitle {
+  margin: 6px 0 0;
+  color: var(--opp-text-weak);
+  font-size: 13px;
+}
+
+.opp-dimension {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.opp-dimension-label {
+  color: var(--opp-text-weak);
+  font-size: 13px;
+}
+
+.opp-northstar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #fff;
+  border: 1px solid var(--opp-border);
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+
+.opp-northstar-label {
+  margin: 0;
+  color: var(--opp-text-weak);
+  font-size: 13px;
+}
+
+.opp-northstar-value {
+  margin: 6px 0 2px;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.opp-northstar-delta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.opp-delta-up {
+  color: #2ba471;
+}
+
+.opp-delta-down {
+  color: var(--opp-danger);
+}
+
+.opp-delta-flat {
+  color: var(--opp-text-weak);
+}
+
+.opp-northstar-note {
+  margin: 4px 0 0;
+  color: var(--opp-text-weak);
+  font-size: 12px;
+}
+
+.opp-northstar-spark {
+  text-align: right;
+}
+
+.opp-sparkline {
+  display: block;
+}
+
+.opp-spark-caption {
+  margin: 4px 0 0;
+  color: var(--opp-text-weak);
+  font-size: 12px;
+}
+
+.opp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 980px) {
+  .opp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.opp-card {
+  background: #fff;
+  border: 1px solid var(--opp-border);
+  border-radius: 10px;
+  padding: 18px 20px 20px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.opp-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.opp-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.opp-card-subtitle {
+  margin: 4px 0 0;
+  color: var(--opp-text-weak);
+  font-size: 12px;
+}
+
+.opp-hint {
+  color: var(--opp-text-weak);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.opp-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.opp-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opp-funnel-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 64px 92px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.opp-funnel-row:hover,
+.opp-funnel-row:focus-visible {
+  border-color: var(--opp-brand);
+  background: rgba(0, 82, 217, 0.04);
+  outline: none;
+}
+
+.opp-funnel-stage {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.opp-funnel-track {
+  position: relative;
+  height: 22px;
+  background: #eef1f6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.opp-funnel-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #0052d9, #4b8bf5);
+  border-radius: 4px;
+  min-width: 4px;
+  transition: width 160ms ease;
+}
+
+.opp-funnel-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.opp-funnel-conversion {
+  text-align: right;
+  color: var(--opp-text-weak);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.opp-funnel-conversion[data-empty="true"] {
+  color: #b8bfc9;
+}
+
+.opp-last-click {
+  margin: 12px 0 0;
+  color: var(--opp-text-weak);
+  font-size: 12px;
+}
+
+.opp-dwell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.opp-dwell-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 10px;
+}
+
+.opp-dwell-track {
+  position: relative;
+  height: 18px;
+  background: #eef1f6;
+  border-radius: 4px;
+}
+
+.opp-dwell-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  min-width: 4px;
+}
+
+.opp-dwell-sla-marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #8b96a5;
+  transform: translateX(-1px);
+}
+
+.opp-dwell-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.opp-dwell-hours {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.opp-dwell-sla {
+  color: var(--opp-text-weak);
+}
+
+.opp-dwell-overdue {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--opp-danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.opp-lost {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opp-lost-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 10px;
+}
+
+.opp-lost-reason {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.opp-lost-track {
+  height: 14px;
+  background: #eef1f6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.opp-lost-fill {
+  display: block;
+  height: 100%;
+  background: #7356bf;
+  border-radius: 4px;
+  min-width: 4px;
+}
+
+.opp-lost-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.opp-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--opp-text-weak);
+  font-size: 13px;
+}
+
+.opp-panel-foot {
+  color: var(--opp-text-weak);
+  font-size: 12px;
+  text-align: center;
+}
+
+.opp-board-stub {
+  max-width: 720px;
+  margin: 64px auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--opp-border);
+  border-radius: 10px;
+}

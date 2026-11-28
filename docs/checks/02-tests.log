@@ -1,0 +1,101 @@
+$ npx vitest run --reporter=verbose
+
+
+ RUN  v3.2.7 E:/AI接单/Clawhunt/delivery/work/1876/repo
+
+ ✓ tests/mock-data.spec.ts > 三份维度数据集的结构完整性 > 每个维度都恰好 5 个阶段，且键集合一致 3ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据集的结构完整性 > 每个维度都至少 5 类未成交原因，且已按数量降序 1ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据集的结构完整性 > 三个维度推荐顺序为员工 / 需求类型 / 来源，默认为员工 1ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据的第一段数量与手算转化率 > 员工维度：线索 120，第一段转化率 62.5% 0ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据的第一段数量与手算转化率 > 需求类型维度：线索 96，第一段转化率 56.3% 0ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据的第一段数量与手算转化率 > 来源维度：线索 143，第一段转化率 61.5% 0ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据的第一段数量与手算转化率 > 三个维度的第一段数量互不相同（证明确实换了一份数据） 0ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据的第一段数量与手算转化率 > 四个转化率在手算值上逐条对齐（员工维度） 0ms
+ ✓ tests/mock-data.spec.ts > 三份维度数据的第一段数量与手算转化率 > 漏斗逐段数量单调不增（漏斗形状成立） 1ms
+ ✓ tests/mock-data.spec.ts > SLA 超时阶段在 mock 里的分布 > 员工维度超时阶段为需求确认与方案沟通两段 0ms
+ ✓ tests/mock-data.spec.ts > SLA 超时阶段在 mock 里的分布 > 需求类型维度超时阶段为方案沟通、商务谈判、成交三段 0ms
+ ✓ tests/mock-data.spec.ts > SLA 超时阶段在 mock 里的分布 > 来源维度超时阶段为线索与商务谈判两段（同维度内仍有反向对照） 0ms
+ ✓ tests/mock-data.spec.ts > SLA 超时阶段在 mock 里的分布 > 每个维度都至少有一个超时阶段与一个未超时阶段（正反两面都能验证） 0ms
+ ✓ tests/mock-data.spec.ts > 北极星指标 > 有效连接数为 2847，趋势恰 12 个点且末点等于当前值 0ms
+ ✓ tests/mock-data.spec.ts > 北极星指标 > 环比对上期为 +12.4% 0ms
+ ✓ tests/mock-data.spec.ts > 北极星指标 > 未成交原因总数与维度对应（来源维度最大） 0ms
+ ✓ tests/mock-data.spec.ts > 北极星指标 > sortLostReasons 对真实 mock 数据是幂等的 0ms
+ ✓ tests/funnel.spec.ts > buildBoardUrl：阶段参数逐值断言 > 五个阶段各自生成带对应 stage 的地址 2ms
+ ✓ tests/funnel.spec.ts > buildBoardUrl：阶段参数逐值断言 > 路径固定为商机看板，且只带一个查询参数 2ms
+ ✓ tests/funnel.spec.ts > buildBoardUrl：阶段参数逐值断言 > 带维度时追加 dimension 参数且不覆盖 stage 1ms
+ ✓ tests/funnel.spec.ts > buildBoardUrl：阶段参数逐值断言 > 阶段顺序覆盖五个枚举且不重复（防错位） 0ms
+ ✓ tests/funnel.spec.ts > buildBoardUrl：阶段参数逐值断言 > URL 里的 stage 值与阶段枚举逐字一致，不是索引 1ms
+ ✓ tests/funnel.spec.ts > calcConversion：正常 / 零分母 / 取整 > 员工维度第一段到第二段为 62.5 0ms
+ ✓ tests/funnel.spec.ts > calcConversion：正常 / 零分母 / 取整 > 三份 mock 数据的第一段转化率与手算一致 0ms
+ ✓ tests/funnel.spec.ts > calcConversion：正常 / 零分母 / 取整 > 分母为 0 时返回 null 而不是 Infinity 0ms
+ ✓ tests/funnel.spec.ts > calcConversion：正常 / 零分母 / 取整 > 非有限输入返回 null 0ms
+ ✓ tests/funnel.spec.ts > calcConversion：正常 / 零分母 / 取整 > 保留一位小数，向下与向上都按四舍五入 0ms
+ ✓ tests/funnel.spec.ts > calcConversion：正常 / 零分母 / 取整 > truncateTenth 为保守向下取整 0ms
+ ✓ tests/funnel.spec.ts > formatPercent 与 formatHours > null 渲染成破折号，其余固定一位小数 0ms
+ ✓ tests/funnel.spec.ts > formatPercent 与 formatHours > 停留时长固定一位小数并带 h 0ms
+ ✓ tests/funnel.spec.ts > formatPercent 与 formatHours > 计数千分位 19ms
+ ✓ tests/funnel.spec.ts > isOverdue：边界口径 > 严格大于 SLA 才算超时 0ms
+ ✓ tests/funnel.spec.ts > isOverdue：边界口径 > 恰好等于 SLA 不算超时 0ms
+ ✓ tests/funnel.spec.ts > isOverdue：边界口径 > 小于 SLA 不算超时 0ms
+ ✓ tests/funnel.spec.ts > isOverdue：边界口径 > 超时色与正常色是不同常量，且超时有文字标签 0ms
+ ✓ tests/funnel.spec.ts > 宽度归一与环比 > widthPercent 按最大值归一且夹在 0-100 0ms
+ ✓ tests/funnel.spec.ts > 宽度归一与环比 > widthPercent 分母为 0 时返回 0 而不是 NaN 0ms
+ ✓ tests/funnel.spec.ts > 宽度归一与环比 > 环比涨幅与方向 0ms
+ ✓ tests/funnel.spec.ts > 宽度归一与环比 > 环比为零显示持平而不是 0.0% 0ms
+ ✓ tests/funnel.spec.ts > 宽度归一与环比 > 环比为正带向上的箭头与加号，为负带向下的箭头 0ms
+ ✓ tests/funnel.spec.ts > 宽度归一与环比 > 上期为 0 时环比返回 null 且文案为持平 0ms
+ ✓ tests/funnel.spec.ts > 漏斗行与阶段邻接 > buildFunnelRows 返回 5 行且阶段顺序固定 0ms
+ ✓ tests/funnel.spec.ts > 漏斗行与阶段邻接 > 末段没有到下一段的转化率，其余四段都有 0ms
+ ✓ tests/funnel.spec.ts > 漏斗行与阶段邻接 > 每段的转化率等于该段数量除以下一段数量 0ms
+ ✓ tests/funnel.spec.ts > 漏斗行与阶段邻接 > 第一段的条最长（宽度 100） 0ms
+ ✓ tests/funnel.spec.ts > 漏斗行与阶段邻接 > nextStage 覆盖五段，末段为 null 0ms
+ ✓ tests/funnel.spec.ts > 漏斗行与阶段邻接 > 阶段中文名与枚举一一对应 0ms
+ ✓ tests/funnel.spec.ts > 未成交原因排序 > 按数量降序 0ms
+ ✓ tests/funnel.spec.ts > 未成交原因排序 > 数量相同时保持原顺序（稳定） 0ms
+ ✓ tests/funnel.spec.ts > 未成交原因排序 > 不修改入参数组 0ms
+ ✓ tests/funnel.spec.ts > 阶段键类型一致性 > STAGE_ORDER 的元素都在 StageKey 联合里 0ms
+ ✓ tests/sla.spec.tsx > 超 SLA 的阶段既换色又有文字 > 方案沟通 61.2h 超 48h：底色为 rgb(213, 73, 65) 且标签含「超出时限」 66ms
+ ✓ tests/sla.spec.tsx > 超 SLA 的阶段既换色又有文字 > 反向对照：未超时的商务谈判 68.5h ≤ 72h，底色为品牌蓝且不含「超出时限」 11ms
+ ✓ tests/sla.spec.tsx > 超 SLA 的阶段既换色又有文字 > 恰好等于 SLA（4h）不算超时：标签无「超出时限」，色为正常 9ms
+ ✓ tests/sla.spec.tsx > 超 SLA 的阶段既换色又有文字 > 超 SLA 一丁点（4.1h > 4h）即算超时并出现标签 8ms
+ ✓ tests/sla.spec.tsx > 超 SLA 的阶段既换色又有文字 > 超时行的标签文字是「超出时限」四个字，不是颜色代称或图标 8ms
+ ✓ tests/sla.spec.tsx > 超 SLA 的阶段既换色又有文字 > 整块停留时长图里超时行数等于数据集里超时的阶段数 7ms
+ ✓ tests/sla.spec.tsx > 超 SLA 的阶段既换色又有文字 > 超时与未超时的颜色常量不同，且都是 6 位十六进制色 1ms
+ ✓ tests/sla.spec.tsx > 面板整体：超时标注在完整页面里也成立 > 面板渲染后方案沟通段确实是红色且带文字标签 68ms
+ ✓ tests/sla.spec.tsx > 面板整体：超时标注在完整页面里也成立 > 每个阶段都有 SLA 基准线位置（不只是超时行才有） 27ms
+ ✓ tests/sla.spec.tsx > 空态与几何约束 > 未成交原因为空时渲染空态文案 2ms
+ ✓ tests/sla.spec.tsx > 空态与几何约束 > 有数据时不渲染空态 5ms
+ ✓ tests/sla.spec.tsx > 空态与几何约束 > 漏斗条与停留时长条都有非空宽度（不是 0 宽的隐形图） 29ms
+ ✓ tests/panel.spec.tsx > 面板骨架 > 渲染五段漏斗、停留时长、未成交原因与北极星四块 145ms
+ ✓ tests/panel.spec.tsx > 面板骨架 > 漏斗始终渲染 5 段，切换维度后段数不变 130ms
+ ✓ tests/panel.spec.tsx > 面板骨架 > 默认维度为员工，页面标题与面板路由固定 39ms
+ ✓ tests/panel.spec.tsx > 北极星指标卡渲染 > 显示有效连接数 2,847 与 12 个趋势点 24ms
+ ✓ tests/panel.spec.tsx > 北极星指标卡渲染 > 环比文案含箭头与百分比，方向为 up 22ms
+ ✓ tests/panel.spec.tsx > 北极星指标卡渲染 > 趋势末点等于当前值（末点即本周） 17ms
+ ✓ tests/panel.spec.tsx > 漏斗每段的数量与转化率渲染 > 第一段显示 120 与到第二段的 62.5% 20ms
+ ✓ tests/panel.spec.tsx > 漏斗每段的数量与转化率渲染 > 末段（成交）不显示转化率，渲染成破折号 14ms
+ ✓ tests/panel.spec.tsx > 漏斗每段的数量与转化率渲染 > 每段都带自己的阶段键与目标地址，五段互不相同 14ms
+ ✓ tests/panel.spec.tsx > 维度切换后重算 > 切到来源维度后第一段数量从 120 变 143，转化率从 62.5% 变 61.5% 51ms
+ ✓ tests/panel.spec.tsx > 维度切换后重算 > 切到需求类型维度后数字同样变化，且未成交原因条数随之变化 65ms
+ ✓ tests/panel.spec.tsx > 维度切换后重算 > 三个维度下第一段数量两两不同（证明不是同一份数据换标题） 125ms
+ ✓ tests/panel.spec.tsx > 维度切换后重算 > 停留时长随维度重算：员工维度方案沟通 61.2h，来源维度 44.8h 62ms
+ ✓ tests/panel.spec.tsx > 维度切换后重算 > 维度从地址栏参数恢复（深链保持维度） 15ms
+ ✓ tests/panel.spec.tsx > 维度切换后重算 > 非法维度参数回退到员工 11ms
+ ✓ tests/panel.spec.tsx > 未成交原因条形图 > 按数量降序渲染，首项为数量最大者 19ms
+ ✓ tests/panel.spec.tsx > 未成交原因条形图 > 条长按最大项归一，第一项最宽 16ms
+ ✓ tests/panel.spec.tsx > 未成交原因条形图 > 渲染出的条数与数据集条数一致 18ms
+ ✓ tests/panel.spec.tsx > 跳转商机看板的地址 > 点第三段（方案沟通）跳到 /opps/board?stage=proposal 且带当前维度 76ms
+ ✓ tests/panel.spec.tsx > 跳转商机看板的地址 > 五段逐一点击，地址栏的 stage 值与点击的阶段一一对应 342ms
+ ✓ tests/panel.spec.tsx > 跳转商机看板的地址 > 每段渲染出的目标地址与 buildBoardUrl 逐段一致（同一函数，不出现两套口径） 16ms
+ ✓ tests/panel.spec.tsx > 跳转商机看板的地址 > 切换维度后点击同一段，URL 里的 dimension 跟着变 126ms
+ ✓ tests/panel.spec.tsx > 异常兜底 > 未成交原因为空时显示空态文案而不是空白 12ms
+
+ Test Files  4 passed (4)
+      Tests  86 passed (86)
+   Start at  10:23:32
+   Duration  22.27s (transform 8.07s, setup 1.45s, collect 32.96s, tests 1.67s, environment 4.43s, prepare 689ms)
+
+
+
+
+EXIT=0  DURATION=24.8s

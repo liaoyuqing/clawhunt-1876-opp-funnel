@@ -1,0 +1,6 @@
+$ node scripts/evidence-logs.mjs
+
+WROTE ac1-dimensions.log / ac2-sla.log / ac3-nav.log
+
+
+EXIT=0
